@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap"
+            rel="stylesheet">
+
+        <title>Herramientas OSINT</title>
+
+        <style>
+
+html {
+    font-size: 62.5%;
+    box-sizing: border-box;
+   
+    
+}
+
+*, *::before, *::after {
+    box-sizing: inherit;
+}
+
+
+body{
+    font-family: "Josefin Sans", sans-serif;
+    font-size: 16px;
+    text-align: center;
+    
+ 
+}
+
+
+main{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    column-gap: 1rem;
+    margin-bottom: 10rem;
+}
+
+@media (max-width: 768px)  { 
+main{
+    display: grid;
+    grid-template-columns: 1fr;
+    column-gap: 1rem;
+    margin-bottom: 10rem;
+}
+}
+
+
+
+/* UTILIDADES*/
+.centrar{
+    text-align:center;
+}
+
+.destacado{
+    color: #b10000;
+    font-weight: bold;
+}
+.inciso{
+    background-color: #f2ff00;
+    color: #000000;
+    border-radius: 3rem;
+    font-weight: bold;
+}
+
+
+
+.busquedas{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin: 0 auto;
+    align-items: center;
+    background-color: #ffffff;
+    margin-top: 2rem;
+    height: min-content;
+    width: min-content;
+    -webkit-box-shadow: -5px 23px 65px 30px rgba(32, 36, 42, 0.52);
+    /*https://www.cssmatic.com/gen-box-shadow.html*/
+    -moz-box-shadow: -5px 23px 65px 30px rgba(32, 36, 42, 0.52);
+    box-shadow: -5px 23px 65px 30px rgba(32, 36, 42, 0.52);
+    padding: 1rem;
+    opacity: 1;
+}
+
+.busquedas_procesos{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin: 0 auto;
+    align-items: center;
+    background-color: #a3ffbb;
+    margin-top: 2rem;
+    height: min-content;
+    width: 80%;
+    max-width: 100%;
+    -webkit-box-shadow: -5px 23px 65px 30px rgba(32, 36, 42, 0.52);
+    /*https://www.cssmatic.com/gen-box-shadow.html*/
+    -moz-box-shadow: -5px 23px 65px 30px rgba(32, 36, 42, 0.52);
+    box-shadow: -5px 23px 65px 30px rgba(32, 36, 42, 0.52);
+    padding: 1rem;
+    opacity: 1;
+    text-align: left;
+    margin-bottom: 10rem;
+}
+
+
+.titulos{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+        margin: 0 auto;
+    align-items: center;
+}
+
+h1,h2,h3{
+    font-weight: bold;
+    color: black;
+
+}
+
+
+h1 {
+    font-size: 3rem;
+    text-align: center;
+
+
+}
+
+h2{
+    font-size: 2rem;
+    text-transform: uppercase;
+     
+}
+
+h3{
+    font-size: 1.5rem;
+}
+
+p{
+    font-size: 1.4rem;
+    text-decoration: none;
+
+}
+
+
+.entrada{
+    width: 30rem;
+    height: max-content;
+    border-radius: 2rem;
+    background-color: rgb(0, 0, 0);
+    color: white;
+    font-weight: bold;
+    padding: 0.3rem 1rem ;
+    text-align: center;
+    margin-top: 1rem;
+
+}
+
+
+
+
+/* FONDO DINÁMICO DE PARTÍCULAS */
+
+body {
+    font-family: "Josefin Sans", sans-serif;
+    font-size: 16px;
+    background: #ffffff;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+/* Canvas de fondo */
+#particleCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Contenido por encima del fondo */
+header, main {
+    position: relative;
+    z-index: 1;
+}
+
+.spacer{
+    width: 30%;
+    height: 2px;
+    background-color: rgb(21, 130, 107);
+    margin: 1 auto;
+    margin-top: 2rem;
+}
+
+
+
+
+
+
+.busquedas_procesos--fotos{
+display: grid;
+grid-template-columns: 1fr 1fr 1fr 1fr;
+gap: 1rem;
+
+}
+
+.imagen{
+    width: 30rem;
+    height: 30rem;
+    margin-top: 1rem;
+    border-radius: 2rem;
+}
+
+
+a {
+    text-decoration: none;
+}
+
+
+
+    </style>
+
+    </head>
+    <body>
+        <canvas id="particleCanvas"></canvas>
+
+        <header>
+            <h1><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                    viewBox="0 0 24 24" fill="none" stroke="#001eff"
+                    stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="icon icon-tabler icons-tabler-outline icon-tabler-device-desktop-search"><path
+                        stroke="none" d="M0 0h24v24H0z" fill="none" /><path
+                        d="M11.5 16h-7.5a1 1 0 0 1 -1 -1v-10a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v6.5" /><path
+                        d="M7 20h4" /><path d="M9 16v4" /><path
+                        d="M15 18a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /><path
+                        d="M20.2 20.2l1.8 1.8" /></svg> Herramientas OSINT de
+                interés policial <svg xmlns="http://www.w3.org/2000/svg"
+                    width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="#001eff" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="icon icon-tabler icons-tabler-outline icon-tabler-users-question"><path
+                        stroke="none" d="M0 0h24v24H0z" fill="none" /><path
+                        d="M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /><path
+                        d="M3 21v-2c0 -2.209 1.791 -4 4 -4h4c.948 0 1.819 .33 2.504 .88" /><path
+                        d="M14.996 18.817c.003 .061 .004 .122 .004 .183v2" /><path
+                        d="M16 3.13a4 4 0 0 1 0 7.75" /><path
+                        d="M19 22v.01" /><path
+                        d="M19 19a2.003 2.003 0 0 0 .914 -3.782a1.98 1.98 0 0 0 -2.414 .483" /></svg></h1>
+        </header>
+
+        <main>
+
+            <div class="busquedas">
+                <span class="titulos"><h2>IMÁGENES</h2>
+
+                    <svg xmlns="http://www.w3.org/2000/svg" width="45"
+                        height="45"
+                        viewBox="0 0 24 24" fill="none" stroke="#00b315"
+                        stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="icon icon-tabler icons-tabler-outline icon-tabler-user-square-rounded"><path
+                            stroke="none" d="M0 0h24v24H0z" fill="none" /><path
+                            d="M12 13a3 3 0 1 0 0 -6a3 3 0 0 0 0 6" /><path
+                            d="M12 3c7.2 0 9 1.8 9 9c0 7.2 -1.8 9 -9 9c-7.2 0 -9 -1.8 -9 -9c0 -7.2 1.8 -9 9 -9" /><path
+                            d="M6 20.05v-.05a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v.05" /></svg>
+              </span>
+
+                <p>¿Tienes la cara de una persona?</p>
+               <a target="blank"  href="https://pimeyes.com/en">
+                    <div class="entrada">
+                        <p>Pimeyes</p>
+                    </div>
+                </a>
+                 <p><small>* Aunque pineyes sea de pago luego con apoyo de dorks (búsquedas especializadas en navegadores) y google lens podemos encontrar información sobre las mismas.</small></p>
+
+
+                <div class="spacer"></div>
+                
+                <p>¿Tienes la foto de un lugar?</p>
+               <a target="blank"  href="https://www.google.com/?olud=&zx=1798309546326">
+                    <div class="entrada">
+                        <p>Google Lens</p>
+                    </div>
+                </a>
+
+                <div class="spacer"></div>
+
+                <p style="margin-bottom: 0.1;">¿Quieres comprobar que es una imagen IA?</p>
+             <span style="text-align:center;"><small>(Creada con ThisPersonDoesNotExist)</small></span>
+               <a href="https://seintpl.github.io/AmIReal/" target="blank" >
+                    <div class="entrada">
+                        <p>IamReal?</p>
+                    </div>
+                </a>
+
+               <a href="https://thispersondoesnotexist.com/" target="blank" >
+                    <div class="entrada">
+                        <p>Thispersondoesnotexist</p>
+                    </div>
+                </a>
+
+                <p style="text-align:center;"> <small>*IamReal detecta imágenes de ThisPersonDoesNotExist, 
+                    pero no identifica imágenes IA de forma general.</small></p>
+
+                <p style="text-align:center;"> <small>*Thispersondoesnotexist sirve para crear cuentas falsas de redes sociales (cuidado con editar la nuestra pues desde pimeye puede llegar a relacionarse en una contravigilancia).</small></p>
+
+
+                <div class="spacer"></div>
+
+            </div>
+
+
+
+            <div class="busquedas">
+
+                <span class="titulos"> <h2>NOMBRES Y NICKS</h2>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="45"
+                        height="45"
+                        viewBox="0 0 24 24" fill="#00b315"
+                        class="icon icon-tabler icons-tabler-filled icon-tabler-id"><path
+                            stroke="none" d="M0 0h24v24H0z" fill="none" /><path
+                            d="M18 3a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-12a4 4 0 0 1 -4 -4v-10q 0 -.053 .005 -.102a3.994 3.994 0 0 1 3.995 -3.898zm-1 12h-10a1 1 0 0 0 0 2h10a1 1 0 0 0 0 -2m-8 -8a2.995 2.995 0 0 0 -2.995 2.898a1 1 0 0 0 -.005 .102a3 3 0 1 0 3 -3m8 4h-2a1 1 0 0 0 0 2h2a1 1 0 0 0 0 -2m0 -4h-2a1 1 0 0 0 0 2h2a1 1 0 0 0 0 -2" /></svg></h2>
+
+                    </span>
+
+                
+                <p>¿Conoces su nombre Y apellido/s?</p>
+
+               <a href="https://webmii.com/" target="blank" >
+                    <div class="entrada">
+                        <p>Webmii</p>
+                    </div>
+                </a>
+                <p><small>OJO: Podemos igualmente buscar el nombre y apellidos desordenados, suele ocurrir que en fuentes como el BOE, no lance los resultados hasta que estén tal cual.</small></p>
+
+
+
+                <div class="spacer"></div>
+                <p>¿Conoces su nombre, apellidos o su apodo en redes sociales?</p>
+
+
+               <a target="blank"  href="https://whatsmyname.app/">
+                    <div class="entrada">
+                        <p>Whatsmyname</p>
+                    </div>
+                </a>
+
+                <p><small>OJO: Si hemos descubierto su red social, para no perderla si el investigado cambia de nick, usamos https://2uid.net/ para quedarnos con su ID, ese código será único y no lo podrá cambiar usando esa cuenta".</small></p>
+
+                <div class="spacer"></div>
+
+                <p>¿Es una empresa o un directivo?</p>
+
+                               <a href="https://www.datoscif.es/" target="blank" >
+                    <div class="entrada">
+                        <p>Datoscif</p>
+                    </div>
+                </a>
+
+              <div class="spacer"></div>
+
+
+            </div>
+
+
+
+
+
+
+            <div class="busquedas">
+
+              <span class="titulos">  <h2>TELÉFONOS Y CORREOS</h2>
+              <span>  <svg xmlns="http://www.w3.org/2000/svg" width="45" height="45" viewBox="0 0 24 24" fill="none" stroke="#00b315" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-mail-fast"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 7h3" /><path d="M3 11h2" /><path d="M9.02 8.801l-.6 6a2 2 0 0 0 1.99 2.199h7.98a2 2 0 0 0 1.99 -1.801l.6 -6a2 2 0 0 0 -1.99 -2.199h-7.98a2 2 0 0 0 -1.99 1.801" /><path d="M9.8 7.5l2.982 3.28a3 3 0 0 0 4.238 .202l3.28 -2.982" /></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="45"
+                        height="45"
+                        viewBox="0 0 24 24" fill="none" stroke="#00b315"
+                        stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="icon icon-tabler icons-tabler-outline icon-tabler-device-mobile"><path
+                            stroke="none" d="M0 0h24v24H0z" fill="none" /><path
+                            d="M6 5a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-14" /><path
+                            d="M11 4h2" /><path d="M12 17v.01" /></svg></span>
+</span>
+               <a href="https://epieos.com/" target="blank" >
+                    <div class="entrada">
+                        <p>Epieos</p>
+                    </div>
+                </a>
+
+               <a href="https://haveibeenpwned.com/" target="blank" >
+                    <div class="entrada">
+                        <p>Have I Been Pwned</p>
+                    </div>
+                </a>
+               <a href="https://instantusername.com/" target="blank" >
+                    <div class="entrada">
+                        <p>instantusername</p>
+                    </div>
+                </a>
+            </div>
+
+
+        </main>
+
+
+
+ 
+
+ 
+
+           
+
+ 
+  
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+           
+
+ 
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+        <script>
+
+const canvas = document.getElementById("particleCanvas");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+
+const config = {
+    particleCount: 50,
+    maxDistance: 180,
+    speed: 0.3,
+    colors: ["#002B80", "#0066CC", "#75B9FF"]
+};
+
+// Ajustar canvas
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+
+window.addEventListener("resize", resizeCanvas);
+
+resizeCanvas();
+
+// Crear partículas
+class Particle {
+
+    constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+
+        this.vx = (Math.random() - 0.5) * config.speed;
+        this.vy = (Math.random() - 0.5) * config.speed;
+
+        this.radius = Math.random() * 2 + 1;
+
+        this.color = config.colors[
+            Math.floor(Math.random() * config.colors.length)
+        ];
+    }
+
+    move() {
+
+        this.x += this.vx;
+        this.y += this.vy;
+
+        // Rebote en los bordes
+        if (this.x < 0 || this.x > canvas.width) {
+            this.vx *= -1;
+        }
+
+        if (this.y < 0 || this.y > canvas.height) {
+            this.vy *= -1;
+        }
+
+    }
+
+    draw() {
+
+        ctx.beginPath();
+
+        ctx.arc(
+            this.x,
+            this.y,
+            this.radius,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fillStyle = this.color;
+        ctx.fill();
+
+    }
+
+}
+
+// Inicializar partículas
+function createParticles() {
+
+    particles = [];
+
+    for (let i = 0; i < config.particleCount; i++) {
+        particles.push(new Particle());
+    }
+
+}
+
+// Dibujar conexiones
+function connectParticles() {
+
+    for (let i = 0; i < particles.length; i++) {
+
+        for (let j = i + 1; j < particles.length; j++) {
+
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+
+            const distance = Math.sqrt(dx * dx + dy * dy);
+
+            if (distance < config.maxDistance) {
+
+                const opacity = 1 - distance / config.maxDistance;
+
+                ctx.beginPath();
+
+                ctx.moveTo(
+                    particles[i].x,
+                    particles[i].y
+                );
+
+                ctx.lineTo(
+                    particles[j].x,
+                    particles[j].y
+                );
+
+                ctx.strokeStyle = `rgba(0, 65, 160, ${opacity * 0.22})`;
+
+                ctx.lineWidth = 1;
+
+                ctx.stroke();
+
+            }
+
+        }
+
+    }
+
+}
+
+// Animación principal
+function animate() {
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach(particle => {
+
+        particle.move();
+        particle.draw();
+
+    });
+
+    connectParticles();
+
+    requestAnimationFrame(animate);
+
+}
+
+createParticles();
+animate();
+
+</script>
+
+    </body>
+</html>
+
+ 
